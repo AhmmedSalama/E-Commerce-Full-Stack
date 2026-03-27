@@ -1,0 +1,71 @@
+<div class="products-page">
+  <div class="products-page__container">
+    <aside class="filters">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <label>Category</label>
+        <select [(ngModel)]="filters.category" (change)="loadProducts()">
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Search</label>
+        <div class="search-wrap">
+          <input
+            type="text"
+            [(ngModel)]="filters.search"
+            (keyup.enter)="loadProducts()"
+            placeholder="Search products..."
+          />
+          <button class="search-btn" (click)="loadProducts()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>Min Price</label>
+        <input
+          type="number"
+          [(ngModel)]="filters.minPrice"
+          (change)="loadProducts()"
+          placeholder="0"
+        />
+      </div>
+      <div class="filter-group">
+        <label>Max Price</label>
+        <input
+          type="number"
+          [(ngModel)]="filters.maxPrice"
+          (change)="loadProducts()"
+          placeholder="99999"
+        />
+      </div>
+      <div class="filter-group">
+        <label>Sort</label>
+        <select [(ngModel)]="filters.sort" (change)="loadProducts()">
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="priceAsc">Price: Low to High</option>
+          <option value="priceDesc">Price: High to Low</option>
+        </select>
+      </div>
+      <button (click)="resetFilters()" class="btn-reset">Reset Filters</button>
+    </aside>
+
+    <div class="products-main">
+      <div class="products-main__header">
+        <h1>Shop</h1>
+        <span>{{ products.length }} products</span>
+      </div>
+      <div class="loading" *ngIf="isLoading">Loading...</div>
+      <div class="products-grid" *ngIf="!isLoading">
+        <app-product-card *ngFor="let product of products" [product]="product"></app-product-card>
+        <p class="empty" *ngIf="products.length === 0">No products found.</p>
+      </div>
+    </div>
+  </div>
+</div>

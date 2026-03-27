@@ -1,0 +1,22 @@
+<div class="page">
+  <div class="page__header"><h1>Users</h1></div>
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+  <div class="table-wrap" *ngIf="!isLoading">
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td><span class="badge" [class.badge--admin]="user.role === 'admin'">{{ user.role }}</span></td>
+          <td>{{ user.createdAt | date:'mediumDate' }}</td>
+          <td><button (click)="deleteUser(user._id)" class="btn btn--delete">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty" *ngIf="users.length === 0">No users found.</p>
+  </div>
+</div>

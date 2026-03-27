@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:host {
+  display: flex;
+}
+
+.pcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    border-color 0.3s;
+  box-shadow: var(--card-shad);
+  width: 100%;
+}
+.pcard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  border-color: var(--border);
+}
+
+.pcard__img-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--bg-3);
+  flex-shrink: 0;
+}
+.pcard__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s;
+}
+.pcard:hover .pcard__img-wrap img {
+  transform: scale(1.03);
+}
+
+.pcard__badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  z-index: 2;
+}
+.pcard__badge--low {
+  background: #ef4444;
+  color: #fff;
+  animation: pulse 1.5s infinite;
+}
+.pcard__badge--out {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.pcard__overlay {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+  z-index: 2;
+}
+.pcard:hover .pcard__overlay {
+  opacity: 1;
+  transform: none;
+}
+.pcard__overlay-btn {
+  width: 32px;
+  height: 32px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.pcard__overlay-btn svg {
+  width: 13px;
+  height: 13px;
+}
+.pcard__overlay-btn:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+.pcard__overlay-btn.wish-active {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+}
+.pcard__overlay-btn.cart-active {
+  background: #059669;
+  border-color: #059669;
+  color: #fff;
+}
+
+.pcard__info {
+  padding: 0.8rem 0.9rem 0.4rem;
+  flex: 1;
+}
+.pcard__cat {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+.pcard__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+.pcard__price {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.pcard__actions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem 0.8rem;
+}
+.pcard__btn {
+  padding: 0.5rem 0;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.pcard__btn svg {
+  width: 12px;
+  height: 12px;
+}
+.pcard__btn--wish {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.pcard__btn--wish:hover,
+.pcard__btn--wish.active {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+.pcard__btn--cart {
+  background: var(--text);
+  color: var(--bg);
+}
+.pcard__btn--cart:hover:not(:disabled) {
+  opacity: 0.8;
+}
+.pcard__btn--cart.active {
+  background: #059669;
+  color: #fff;
+}
+.pcard__btn--cart:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

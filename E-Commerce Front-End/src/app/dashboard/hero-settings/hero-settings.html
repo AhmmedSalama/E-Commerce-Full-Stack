@@ -1,0 +1,23 @@
+<div class="page">
+  <div class="page__header"><h1>Home Settings</h1></div>
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+  <div class="form-card" *ngIf="!isLoading">
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="form-group"><label>Eyebrow Text</label><input formControlName="eyebrow" /></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Title Line 1</label><input formControlName="title1" /></div>
+        <div class="form-group"><label>Title Line 2 (Gold)</label><input formControlName="title2" /></div>
+        <div class="form-group"><label>Title Line 3</label><input formControlName="title3" /></div>
+      </div>
+      <div class="form-group"><label>Subtitle</label><textarea formControlName="subtitle" rows="2"></textarea></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Button 1 Text</label><input formControlName="btn1Text" /></div>
+        <div class="form-group"><label>Button 2 Text</label><input formControlName="btn2Text" /></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary" [disabled]="isSaving">{{ isSaving ? 'Saving...' : 'Save Changes' }}</button>
+        <span class="saved-msg" *ngIf="saved">✓ Saved!</span>
+      </div>
+    </form>
+  </div>
+</div>

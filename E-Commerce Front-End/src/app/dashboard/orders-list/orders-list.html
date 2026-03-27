@@ -1,0 +1,98 @@
+<div class="page">
+  <div class="page__header"><h1>Orders</h1></div>
+
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+
+  <div class="table-wrap" *ngIf="!isLoading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>User</th>
+          <th>Phone</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let order of orders; let i = index">
+
+          <!-- Main Row -->
+          <tr [class.row--expanded]="isExpanded(order._id)">
+            <td>{{ i + 1 }}</td>
+            <td>
+              <div class="user-cell">
+                <span class="user-name">{{ order.user?.name || '—' }}</span>
+                <span class="user-email">{{ order.user?.email || '' }}</span>
+              </div>
+            </td>
+            <td>{{ order.phone }}</td>
+            <td>{{ order.totalPrice | egp }}</td>
+            <td>
+              <!-- لو كنسل اليوزر: اعرض badge مش select عشان الأدمن ميغيرهاش -->
+              <span
+                *ngIf="order.status === 'cancelled_by_user'"
+                class="status-badge status-badge--cancelled"
+              >Cancelled by user</span>
+
+              <!-- باقي الـ statuses: select للأدمن -->
+              <select
+                *ngIf="order.status !== 'cancelled_by_user'"
+                class="status-select"
+                [ngClass]="statusSelectClass(order.status)"
+                [ngModel]="order.status"
+                (ngModelChange)="updateStatus(order._id, $event)"
+              >
+                <option *ngFor="let s of statuses" [value]="s">{{ statusLabel(s) }}</option>
+              </select>
+            </td>
+            <td>{{ order.createdAt | date:'mediumDate' }}</td>
+            <td>
+              <div class="action-btns">
+                <button class="btn btn--details" (click)="toggleDetails(order._id)">
+                  {{ isExpanded(order._id) ? '▲' : '▼' }}
+                </button>
+                <button class="btn btn--delete" (click)="deleteOrder(order._id)">Delete</button>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Expandable Detail Row -->
+          <tr class="detail-row" *ngIf="isExpanded(order._id)">
+            <td colspan="7">
+              <div class="detail-panel">
+
+                <div class="detail-section">
+                  <h4 class="detail-section__title">Shipping Address</h4>
+                  <div class="detail-grid">
+                    <div class="detail-item"><span class="detail-label">Street</span><span class="detail-value">{{ order.shippingAddress?.street || '—' }}</span></div>
+                    <div class="detail-item"><span class="detail-label">City</span><span class="detail-value">{{ order.shippingAddress?.city || '—' }}</span></div>
+                    <div class="detail-item"><span class="detail-label">Governorate</span><span class="detail-value">{{ order.shippingAddress?.governorate || '—' }}</span></div>
+                    <div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value">{{ order.phone }}</span></div>
+                  </div>
+                </div>
+
+                <div class="detail-section">
+                  <h4 class="detail-section__title">Products ({{ order.products?.length }})</h4>
+                  <div class="products-list">
+                    <div class="product-row" *ngFor="let item of order.products">
+                      <img [src]="staticUrl + item.product?.image" [alt]="item.product?.title" class="product-img" />
+                      <span class="product-title">{{ item.product?.title || '—' }}</span>
+                      <span class="product-qty">x{{ item.quantity }}</span>
+                      <span class="product-price">{{ item.priceAtOrdering | egp }}</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </td>
+          </tr>
+
+        </ng-container>
+      </tbody>
+    </table>
+    <p class="empty" *ngIf="orders.length === 0">No orders found.</p>
+  </div>
+</div>

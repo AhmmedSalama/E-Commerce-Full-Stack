@@ -1,0 +1,19 @@
+<div class="page">
+  <div class="page__header"><h1>📊 Report</h1></div>
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+  <div class="report-list" *ngIf="!isLoading">
+    <div class="report-item" *ngFor="let n of notifications" [class.report-item--read]="n.isRead" [class.report-item--low]="n.type === 'low_stock'" [class.report-item--out]="n.type === 'out_of_stock'">
+      <div class="report-item__icon">{{ n.type === 'low_stock' ? '⚠️' : '🚨' }}</div>
+      <div class="report-item__body">
+        <p class="report-item__msg">{{ n.message }}</p>
+        <p class="report-item__date">{{ n.createdAt | date:'medium' }}</p>
+      </div>
+      <div class="report-item__actions">
+        <button *ngIf="!n.isRead" (click)="markRead(n._id)" class="btn-read" title="Mark as read">✓ Mark Read</button>
+        <span *ngIf="n.isRead" class="read-badge">✓ Read</span>
+        <button (click)="delete(n._id)" class="btn-delete" title="Delete">🗑</button>
+      </div>
+    </div>
+    <p class="empty" *ngIf="notifications.length === 0">No notifications yet.</p>
+  </div>
+</div>

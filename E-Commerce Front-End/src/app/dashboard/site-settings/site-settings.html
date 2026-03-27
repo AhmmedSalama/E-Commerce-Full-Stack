@@ -1,0 +1,82 @@
+<div class="page">
+  <div class="page__header"><h1>🌐 Site Settings</h1></div>
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" *ngIf="!isLoading">
+
+    <div class="settings-section">
+      <h2 class="settings-section__title">📖 About Page</h2>
+      <div class="form-grid">
+        <div class="form-group"><label>Title</label><input formControlName="aboutTitle" /></div>
+        <div class="form-group"><label>Subtitle</label><input formControlName="aboutSubtitle" /></div>
+      </div>
+      <div class="form-group"><label>Story Text</label><textarea formControlName="aboutText" rows="5" placeholder="Tell your brand story..."></textarea></div>
+      <div class="form-group">
+        <label>About Image</label>
+        <div class="img-preview" *ngIf="imagePreview || currentImage">
+          <img [src]="imagePreview || staticUrl + currentImage" />
+          <button type="button" class="btn-remove-card" style="margin-top: 5px; display: block;" (click)="removeImage()">🗑 Remove Image</button>
+        </div>
+        <input type="file" accept="image/*" (change)="onImageChange($event)" />
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">🃏 About Cards</h2>
+        <button type="button" class="btn-add" (click)="addCard()">+ Add Card</button>
+      </div>
+      <div formArrayName="aboutCards">
+        <div *ngFor="let card of aboutCards.controls; let i = index" [formGroupName]="i" class="array-card">
+          <div class="form-group"><label>Icon (emoji)</label><input formControlName="icon" placeholder="✦" style="width:80px" /></div>
+          <div class="form-group"><label>Title</label><input formControlName="title" placeholder="Quality" /></div>
+          <div class="form-group form-group--full"><label>Text</label><textarea formControlName="text" rows="2" placeholder="Card description..."></textarea></div>
+          <button type="button" class="btn-remove-card" (click)="removeCard(i)">🗑 Remove</button>
+        </div>
+        <p class="empty-hint" *ngIf="aboutCards.length === 0">No cards yet. Click "+ Add Card"</p>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="settings-section__title">📞 Contact Info</h2>
+      <div class="form-grid">
+        <div class="form-group"><label>📞 Phone</label><input formControlName="phone" placeholder="01012345678" /></div>
+        <div class="form-group"><label>💬 WhatsApp</label><input formControlName="whatsapp" placeholder="201012345678" /></div>
+        <div class="form-group"><label>✉️ Email</label><input formControlName="email" placeholder="info@luxe.com" /></div>
+        <div class="form-group form-group--full"><label>📍 Address</label><input formControlName="address" placeholder="Cairo, Egypt" /></div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="settings-section__title">📱 Social Media</h2>
+      <div class="form-grid">
+        <div class="form-group"><label>Facebook</label><input formControlName="facebook" placeholder="https://facebook.com/..." /></div>
+        <div class="form-group"><label>Instagram</label><input formControlName="instagram" placeholder="https://instagram.com/..." /></div>
+        <div class="form-group"><label>Twitter/X</label><input formControlName="twitter" placeholder="https://x.com/..." /></div>
+        <div class="form-group"><label>LinkedIn</label><input formControlName="linkedin" placeholder="https://linkedin.com/..." /></div>
+        <div class="form-group"><label>TikTok</label><input formControlName="tiktok" placeholder="https://tiktok.com/..." /></div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section__header">
+        <h2 class="settings-section__title">🔗 Custom Links</h2>
+        <button type="button" class="btn-add" (click)="addLink()">+ Add Link</button>
+      </div>
+      <div formArrayName="customLinks">
+        <div *ngFor="let link of customLinks.controls; let i = index" [formGroupName]="i" class="link-row">
+          <input formControlName="icon" placeholder="🔗" class="link-icon" />
+          <input formControlName="label" placeholder="Label (e.g. Snapchat)" class="link-label" />
+          <input formControlName="url" placeholder="https://..." class="link-url" />
+          <button type="button" class="btn-remove-small" (click)="removeLink(i)">✕</button>
+        </div>
+        <p class="empty-hint" *ngIf="customLinks.length === 0">No custom links. Click "+ Add Link"</p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn--primary" [disabled]="isSaving">{{ isSaving ? 'Saving...' : 'Save All Settings' }}</button>
+      <span class="saved-msg" *ngIf="saved">✓ Saved!</span>
+    </div>
+  </form>
+</div>

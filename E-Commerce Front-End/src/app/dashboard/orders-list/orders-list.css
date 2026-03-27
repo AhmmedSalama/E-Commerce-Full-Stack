@@ -1,0 +1,297 @@
+.page {
+  padding: 2rem;
+}
+.page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.page__header h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1e1e2d;
+}
+
+.table-wrap {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.table thead {
+  background: #f8f9fa;
+}
+.table th {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-weight: 600;
+  color: #555;
+  border-bottom: 1px solid #eee;
+}
+.table td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid #f0f0f0;
+  color: #333;
+  vertical-align: middle;
+}
+.table tr:last-child td {
+  border-bottom: none;
+}
+.table tr:hover td {
+  background: #fafafa;
+}
+
+/* ─── Expanded row highlight ────────────────────────────────────────────── */
+.row--expanded td {
+  background: #f0f7ff !important;
+}
+
+/* ─── User cell ─────────────────────────────────────────────────────────── */
+.user-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.user-name {
+  font-weight: 500;
+  color: #1e1e2d;
+}
+.user-email {
+  font-size: 0.78rem;
+  color: #888;
+}
+
+/* ─── Status select ─────────────────────────────────────────────────────── */
+.status-select {
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 0.8rem;
+  cursor: pointer;
+  outline: none;
+}
+.status-select--pending {
+  background: #fff8e1;
+  color: #f57f17;
+}
+.status-select--preparing {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+.status-select--shipped {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+.status-select--delivered {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+.status-select--cancelled {
+  background: #fdecea;
+  color: #c62828;
+}
+.status-select--rejected {
+  background: #fce4ec;
+  color: #880e4f;
+}
+
+/* ─── Action buttons ────────────────────────────────────────────────────── */
+.action-btns {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+.btn--delete {
+  background: #fdecea;
+  color: #c62828;
+}
+.btn--delete:hover {
+  background: #ffcdd2;
+}
+
+.btn--details {
+  background: #e8f0fe;
+  color: #1a56db;
+  font-size: 0.7rem;
+  padding: 0.45rem 0.7rem;
+}
+.btn--details:hover {
+  background: #c7d9fc;
+}
+
+/* ─── Detail panel ──────────────────────────────────────────────────────── */
+.detail-row td {
+  padding: 0;
+  background: #f7faff;
+}
+
+.detail-panel {
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  animation: fadeIn 0.2s ease;
+  border-top: 2px solid #d0e4ff;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detail-section {
+  flex: 1;
+  min-width: 220px;
+}
+
+.detail-section__title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1a56db;
+  margin-bottom: 0.7rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1.2rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.detail-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+}
+.detail-value {
+  font-size: 0.875rem;
+  color: #1e1e2d;
+  font-weight: 500;
+}
+
+/* ─── Products in detail panel ──────────────────────────────────────────── */
+.products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.product-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid #e8e8e8;
+  background: #f8f8f8;
+  flex-shrink: 0;
+}
+
+.product-title {
+  flex: 1;
+  color: #1e1e2d;
+  font-weight: 500;
+}
+.product-qty {
+  color: #888;
+  font-size: 0.82rem;
+}
+.product-price {
+  color: #1565c0;
+  font-weight: 600;
+  min-width: 70px;
+  text-align: right;
+}
+
+/* ─── States ────────────────────────────────────────────────────────────── */
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #888;
+}
+.empty {
+  text-align: center;
+  padding: 2rem;
+  color: #aaa;
+}
+
+/* ─── New status select colors ──────────────────────────────────────────── */
+.status-select--cancelled_by_user {
+  background: #fdecea;
+  color: #c62828;
+}
+.status-select--cancelled_by_admin {
+  background: #fce4ec;
+  color: #880e4f;
+}
+
+/* ─── cancelled_by_user badge (read-only) ───────────────────────────────── */
+.status-badge {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.status-badge--cancelled_by_user {
+  background: #fdecea;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+/* ─── cancelled_by_user badge (read-only) ───────────────────────────────── */
+.status-badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.status-badge--cancelled {
+  background: #fdecea;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+/* ─── cancelled_by_admin select style ──────────────────────────────────── */
+.status-select--cancelled {
+  background: #fdecea;
+  color: #c62828;
+}

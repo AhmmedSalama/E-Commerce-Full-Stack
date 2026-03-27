@@ -1,0 +1,17 @@
+<header class="dash-header">
+  <div class="dash-header__left">
+    <button class="dash-header__burger" (click)="toggleSidebar.emit()">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="dash-header__logo">Admin Panel</span>
+  </div>
+  <div class="dash-header__right">
+    <!-- ✅ Bell goes to Report page -->
+    <a routerLink="/dashboard/report" class="dash-notif-btn">
+      🔔
+      <span class="dash-notif-count" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+    </a>
+    <span class="dash-header__name">{{ authService.getDecodedToken()?.name }}</span>
+    <button (click)="authService.logout()" class="dash-header__logout">Logout</button>
+  </div>
+</header>

@@ -1,0 +1,35 @@
+<div class="page">
+  <div class="page__header">
+    <h1>Sub Categories</h1>
+    <a routerLink="/dashboard/sub-categories/add" class="btn btn--primary">+ Add Sub Category</a>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+
+  <div class="table-wrap" *ngIf="!isLoading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Parent Category</th>
+          <th>Created At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sub of subCategories; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ sub.name }}</td>
+          <td>{{ sub.parentCategory.name }}</td>
+          <td>{{ sub.createdAt | date:'mediumDate' }}</td>
+          <td class="table__actions">
+            <a [routerLink]="['/dashboard/sub-categories/edit', sub._id]" class="btn btn--edit">Edit</a>
+            <button (click)="deleteSubCategory(sub._id)" class="btn btn--delete">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty" *ngIf="subCategories.length === 0">No sub categories found.</p>
+  </div>
+</div>

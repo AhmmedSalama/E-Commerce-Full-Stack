@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap');
+
+.details-page { padding: 3rem 2rem; min-height: 80vh; }
+.details-container { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 440px 1fr; gap: 3rem; align-items: start; }
+
+/* Gallery */
+.details-gallery { display: flex; flex-direction: column; gap: 0.6rem; }
+.details-gallery__main { position: relative; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; background: var(--bg-3); }
+.details-gallery__main img { width: 100%; height: 100%; object-fit: contain; }
+
+.gallery-btn { position: absolute; top: 50%; transform: translateY(-50%); background: var(--bg); border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.gallery-btn--prev { left: 0.6rem; }
+.gallery-btn--next { right: 0.6rem; }
+.gallery-btn:hover { background: var(--text); color: var(--bg); }
+
+.details-gallery__thumbs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.details-gallery__thumbs img { width: 60px; height: 60px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border-2); background: var(--bg-3); cursor: pointer; transition: border-color 0.2s; }
+.details-gallery__thumbs img.active, .details-gallery__thumbs img:hover { border-color: var(--text); }
+
+/* Info */
+.details-info { padding-top: 0.5rem; }
+.details-cat { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+.details-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--text); margin-bottom: 0.8rem; line-height: 1.2; }
+.details-price { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text); margin-bottom: 1rem; }
+.details-desc { font-size: 0.875rem; color: var(--text-2); line-height: 1.8; margin-bottom: 1.2rem; }
+.details-stock { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: #059669; margin-bottom: 1.2rem; }
+.details-stock.out { color: #ef4444; }
+
+.details-qty { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem; }
+.details-qty button { width: 32px; height: 32px; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 4px; cursor: pointer; font-size: 1rem; transition: all 0.2s; }
+.details-qty button:hover { border-color: var(--text); background: var(--text); color: var(--bg); }
+.details-qty span { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--text); min-width: 28px; text-align: center; }
+
+.details-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.btn { padding: 0.75rem 1.8rem; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.2s; }
+.btn--primary { background: var(--text); color: var(--bg); font-weight: 500; }
+.btn--primary:hover:not(:disabled) { opacity: 0.8; }
+.btn--primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn--ghost { background: transparent; border: 1px solid var(--border); color: var(--text-2); }
+.btn--ghost:hover { border-color: var(--text); color: var(--text); }
+.btn--ghost.wishlisted { border-color: #ef4444; color: #ef4444; }
+
+/* Reviews */
+.reviews-section { max-width: 1000px; margin: 3rem auto 0; padding-top: 2rem; border-top: 1px solid var(--border-2); }
+.reviews-section__container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.reviews-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--text); margin-bottom: 1.2rem; }
+
+.review-cards { display: flex; flex-direction: column; gap: 1rem; }
+.review-card { background: var(--card-bg); border: 1px solid var(--border-2); border-radius: 8px; padding: 1.1rem; }
+.review-card__author { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
+.review-card__avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; flex-shrink: 0; }
+.review-card__msg { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-style: italic; color: var(--text-2); line-height: 1.6; margin-bottom: 0.5rem; }
+.review-card__stars { display: flex; gap: 0.2rem; font-size: 0.85rem; color: var(--border); }
+.review-card__stars .active { color: var(--gold); }
+
+.review-form-wrap { background: var(--card-bg); border: 1px solid var(--border-2); border-radius: 10px; padding: 1.5rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+textarea { padding: 0.65rem 0.9rem !important; font-size: 0.875rem !important; resize: vertical; }
+.star-select { display: flex; gap: 0.3rem; }
+.star-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--border-2); transition: color 0.2s; }
+.star-btn.active { color: var(--gold); }
+.review-success { background: rgba(5,150,105,0.08); border: 1px solid rgba(5,150,105,0.2); color: #065f46; padding: 0.8rem; border-radius: 6px; font-size: 0.85rem; margin-bottom: 1rem; }
+.error { color: #991b1b; font-size: 0.82rem; margin-bottom: 0.8rem; }
+.loading { text-align: center; padding: 5rem; color: var(--text-3); }
+
+@media (max-width: 768px) {
+  .details-container { grid-template-columns: 1fr; gap: 1.5rem; }
+  .reviews-section__container { grid-template-columns: 1fr; }
+}
+
+.btn--incart { background: #059669 !important; color: #fff !important; }
+.btn--inwishlist { border-color: #ef4444 !important; color: #ef4444 !important; }
+.no-reviews { font-size: 0.85rem; color: var(--text-3); padding: 1rem 0; }

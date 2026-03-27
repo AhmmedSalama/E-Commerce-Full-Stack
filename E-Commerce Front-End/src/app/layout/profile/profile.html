@@ -1,0 +1,111 @@
+<div class="profile-page">
+  <div class="profile-container">
+    <div class="profile-avatar">
+      <div class="profile-avatar__circle">{{ initials }}</div>
+      <h2 class="profile-name">{{ authService.getDecodedToken()?.name }}</h2>
+      <span class="profile-role">{{ authService.getDecodedToken()?.role }}</span>
+    </div>
+
+    <div class="profile-tabs">
+      <button (click)="activeTab = 'profile'" [class.active]="activeTab === 'profile'">
+        Profile
+      </button>
+      <button (click)="activeTab = 'password'" [class.active]="activeTab === 'password'">
+        Change Password
+      </button>
+    </div>
+
+    <!-- ─── Profile Tab ──────────────────────────────────────────────────── -->
+    <div class="profile-form" *ngIf="activeTab === 'profile'">
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input
+            type="text"
+            formControlName="name"
+            placeholder="Your name"
+            [class.input--error]="profileForm.get('name')?.touched && profileForm.get('name')?.invalid"
+          />
+          <span class="field-error"
+            *ngIf="profileForm.get('name')?.touched && profileForm.get('name')?.invalid">
+            Name is required
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="john@example.com"
+            [class.input--error]="profileForm.get('email')?.touched && profileForm.get('email')?.invalid"
+          />
+          <span class="field-error" *ngIf="emailError">{{ emailError }}</span>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input
+            type="text"
+            formControlName="phone"
+            placeholder="01012345678"
+            [class.input--error]="profileForm.get('phone')?.touched && profileForm.get('phone')?.invalid"
+          />
+          <span class="field-error"
+            *ngIf="profileForm.get('phone')?.touched && profileForm.get('phone')?.invalid">
+            Enter a valid Egyptian phone number
+          </span>
+        </div>
+
+        <div class="form-section-title">Shipping Address</div>
+
+        <div class="form-group">
+          <label>Street</label>
+          <input type="text" formControlName="street" placeholder="123 Main St" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" formControlName="city" placeholder="Cairo" />
+          </div>
+          <div class="form-group">
+            <label>Governorate</label>
+            <input type="text" formControlName="governorate" placeholder="Cairo" />
+          </div>
+        </div>
+
+        <p class="success-msg" *ngIf="profileSuccess">{{ profileSuccess }}</p>
+        <p class="error-msg"   *ngIf="profileError">{{ profileError }}</p>
+
+        <button type="submit" class="btn btn--primary"
+          [disabled]="isSavingProfile || profileForm.invalid">
+          {{ isSavingProfile ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- ─── Password Tab ─────────────────────────────────────────────────── -->
+    <div class="profile-form" *ngIf="activeTab === 'password'">
+      <form [formGroup]="passwordForm" (ngSubmit)="savePassword()">
+        <div class="form-group">
+          <label>Current Password</label>
+          <input type="password" formControlName="currentPassword" placeholder="••••••••" />
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" formControlName="newPassword" placeholder="Min 8 characters" />
+        </div>
+        <p class="success-msg" *ngIf="passwordSuccess">{{ passwordSuccess }}</p>
+        <p class="error-msg"   *ngIf="passwordError">{{ passwordError }}</p>
+        <button type="submit" class="btn btn--primary"
+          [disabled]="isSavingPassword || passwordForm.invalid">
+          {{ isSavingPassword ? 'Saving...' : 'Change Password' }}
+        </button>
+      </form>
+    </div>
+
+    <button (click)="logout()" class="btn-logout">Logout</button>
+  </div>
+</div>

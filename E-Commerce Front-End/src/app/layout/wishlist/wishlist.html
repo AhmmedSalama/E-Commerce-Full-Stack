@@ -1,0 +1,39 @@
+<div class="wish-page">
+  <div class="wish-page__container">
+    <h1 class="wish-page__title">Wishlist</h1>
+    <div class="loading" *ngIf="isLoading">Loading...</div>
+
+    <div class="wish-empty" *ngIf="!isLoading && (!wishlist || wishlist.items.length === 0)">
+      <p>Your wishlist is empty</p>
+      <a routerLink="/products" class="btn btn--gold">Browse Products</a>
+    </div>
+
+    <div *ngIf="!isLoading && wishlist && wishlist.items.length > 0">
+      <div class="wish-header">
+        <span>{{ wishlist.items.length }} items</span>
+        <button (click)="clearWishlist()" class="btn-clear">Clear All</button>
+      </div>
+      <div class="wish-grid">
+        <div class="wish-card" *ngFor="let item of wishlist.items">
+          <!-- ✅ click image opens product details -->
+          <a [routerLink]="['/products', item.product.slug]" class="wish-card__img-wrap">
+            <img [src]="staticUrl + item.product.image" [alt]="item.product.title" />
+          </a>
+          <div class="wish-card__info">
+            <p class="wish-card__cat">{{ item.product.category.name }}</p>
+            <a [routerLink]="['/products', item.product.slug]" class="wish-card__title">{{ item.product.title }}</a>
+            <p class="wish-card__price">{{ item.priceAtAdding | currency }}</p>
+          </div>
+          <div class="wish-card__actions">
+            <!-- ✅ cart button toggles -->
+            <button (click)="toggleCart(item.product._id)"
+              class="btn-cart" [class.btn-cart--added]="isInCart(item.product._id)">
+              {{ isInCart(item.product._id) ? '✓ In Cart' : 'Add to Cart' }}
+            </button>
+            <button (click)="remove(item.product._id)" class="btn-remove" title="Remove">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

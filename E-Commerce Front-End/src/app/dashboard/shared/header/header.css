@@ -1,0 +1,90 @@
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 0 1.5rem;
+  background: #1e1e2d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.dash-header__left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.dash-header__logo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+.dash-header__burger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.dash-header__burger span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: #fff;
+}
+.dash-header__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.dash-header__name {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+.dash-header__logout {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 0.35rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.dash-header__logout:hover {
+  background: rgba(239, 68, 68, 0.25);
+}
+.dash-notif-btn {
+  position: relative;
+  font-size: 1.2rem;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+.dash-notif-count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: #ef4444;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .dash-header__burger {
+    display: flex;
+  }
+  .dash-header__name {
+    display: none;
+  }
+}

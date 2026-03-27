@@ -1,0 +1,47 @@
+<div class="cart-page">
+  <div class="cart-page__container">
+    <h1 class="cart-page__title">Your Cart</h1>
+    <div class="loading" *ngIf="isLoading">Loading...</div>
+
+    <div class="cart-empty" *ngIf="!isLoading && (!cart || cart.items.length === 0)">
+      <p>Your cart is empty</p>
+      <a routerLink="/products" class="btn-shop">Browse Products</a>
+    </div>
+
+    <div class="cart-layout" *ngIf="!isLoading && cart && cart.items.length > 0">
+      <div class="cart-items">
+        <div class="cart-item" *ngFor="let item of cart.items">
+          <!-- ✅ click image opens product details -->
+          <a [routerLink]="['/products', item.product.slug]" class="cart-item__img-wrap">
+            <img [src]="staticUrl + item.product.image" [alt]="item.product.title" />
+          </a>
+          <div class="cart-item__info">
+            <a [routerLink]="['/products', item.product.slug]" class="cart-item__title">{{ item.product.title }}</a>
+            <p class="cart-item__price">{{ item.priceAtAdding | currency }}</p>
+            <p class="cart-item__changed" *ngIf="item.isChanged">⚠ Price changed</p>
+          </div>
+          <div class="cart-item__qty">
+            <button (click)="changeQty(item.product._id, item.product.slug, item.quantity - 1)">−</button>
+            <span>{{ item.quantity }}</span>
+            <button (click)="changeQty(item.product._id, item.product.slug, item.quantity + 1)">+</button>
+          </div>
+          <!-- ✅ remove = remove from cart -->
+          <button class="cart-item__remove" (click)="removeItem(item.product._id)" title="Remove from cart">✕</button>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <h3 class="cart-summary__title">Order Summary</h3>
+        <div class="cart-summary__row" *ngFor="let item of cart.items">
+          <span>{{ item.product.title }}</span>
+          <span>{{ item.quantity * item.priceAtAdding | currency }}</span>
+        </div>
+        <div class="cart-summary__row cart-summary__row--total">
+          <span>Total</span>
+          <span>{{ cart.totalPrice | currency }}</span>
+        </div>
+        <button class="btn-checkout" (click)="checkout()">Checkout →</button>
+      </div>
+    </div>
+  </div>
+</div>

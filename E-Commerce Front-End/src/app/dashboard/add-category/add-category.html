@@ -1,0 +1,18 @@
+<div class="page">
+  <div class="page__header">
+    <h1>{{ isEdit ? 'Edit Category' : 'Add Category' }}</h1>
+    <a routerLink="/dashboard/categories" class="btn btn--back">← Back</a>
+  </div>
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" formControlName="name" placeholder="Category name" />
+      </div>
+      <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+      <button type="submit" class="btn btn--primary" [disabled]="isLoading">
+        {{ isLoading ? 'Saving...' : (isEdit ? 'Update' : 'Add Category') }}
+      </button>
+    </form>
+  </div>
+</div>

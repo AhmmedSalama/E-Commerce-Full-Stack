@@ -1,0 +1,47 @@
+<div class="page">
+  <div class="page__header">
+    <h1>Categories</h1>
+    <div class="page__header-actions">
+      <a routerLink="/dashboard/categories/add" class="btn btn--primary">+ Add Category</a>
+      <a routerLink="/dashboard/sub-categories/add" class="btn btn--secondary">+ Add Sub Category</a>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+
+  <div class="table-wrap" *ngIf="!isLoading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Category</th>
+          <th>Sub Categories</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cat of categories; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ cat.name }}</td>
+          <td>
+            <div class="sub-list">
+              <div class="sub-item" *ngFor="let sub of getSubCategoriesByCategory(cat._id)">
+                <span>{{ sub.name }}</span>
+                <div class="sub-item__actions">
+                  <a [routerLink]="['/dashboard/sub-categories/edit', sub._id]" class="btn btn--edit btn--xs">Edit</a>
+                  <button (click)="deleteSubCategory(sub._id)" class="btn btn--delete btn--xs">Delete</button>
+                </div>
+              </div>
+              <span class="no-sub" *ngIf="getSubCategoriesByCategory(cat._id).length === 0">No sub categories</span>
+            </div>
+          </td>
+          <td class="table__actions">
+            <a [routerLink]="['/dashboard/categories/edit', cat._id]" class="btn btn--edit">Edit</a>
+            <button (click)="deleteCategory(cat._id)" class="btn btn--delete">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="empty" *ngIf="categories.length === 0">No categories found.</p>
+  </div>
+</div>

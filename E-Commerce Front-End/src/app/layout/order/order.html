@@ -1,0 +1,164 @@
+<div class="order-page">
+  <div class="order-page__container">
+    <div class="order-page__header">
+      <h1>My Orders</h1>
+      <button (click)="showForm = !showForm" class="btn-new">
+        {{ showForm ? 'Cancel' : '+ New Order' }}
+      </button>
+    </div>
+
+    <!-- ─── New Order Form ──────────────────────────────────────────────── -->
+    <div class="order-form" *ngIf="showForm">
+      <h2>Place Order</h2>
+      <form [formGroup]="form" (ngSubmit)="placeOrder()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Street</label>
+            <input type="text" formControlName="street" placeholder="123 Main St" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" formControlName="city" placeholder="Cairo" />
+          </div>
+          <div class="form-group form-group--full">
+            <label>Governorate</label>
+            <input type="text" formControlName="governorate" placeholder="Cairo" />
+          </div>
+        </div>
+        <div class="phones-section">
+          <div class="phones-section__header">
+            <label>Phone Numbers</label>
+            <button type="button" class="btn-add-phone" (click)="addPhone()">+ Add Phone</button>
+          </div>
+          <div formArrayName="phones">
+            <div *ngFor="let p of phones.controls; let i = index" [formGroupName]="i" class="phone-row">
+              <input type="text" formControlName="number" placeholder="01012345678" />
+              <button type="button" class="btn-remove-phone" (click)="removePhone(i)" *ngIf="phones.length > 1">✕</button>
+            </div>
+          </div>
+        </div>
+        <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+        <button type="submit" class="btn btn--gold" [disabled]="isSubmitting || form.invalid">
+          {{ isSubmitting ? 'Placing...' : 'Place Order' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="loading" *ngIf="isLoading">Loading...</div>
+
+    <!-- ─── Orders List ─────────────────────────────────────────────────── -->
+    <div class="orders" *ngIf="!isLoading">
+      <div class="order-card" *ngFor="let order of orders">
+
+        <!-- Header -->
+        <div class="order-card__header">
+          <div>
+            <p class="order-card__id">#{{ order._id.slice(-8).toUpperCase() }}</p>
+            <p class="order-card__date">{{ order.createdAt | date: 'mediumDate' }}</p>
+          </div>
+          <div class="order-card__header-right">
+            <!-- ─── Status badge بيعرض النص المناسب ─── -->
+            <span class="status" [ngClass]="statusClass(order.status)">
+              {{ statusLabel(order.status) }}
+            </span>
+            <button class="btn-details-toggle" (click)="toggleDetails(order._id)">
+              {{ isExpanded(order._id) ? '▲' : '▼' }}
+            </button>
+            <button
+              *ngIf="canEdit(order.status) && editingOrderId !== order._id"
+              (click)="startEdit(order)"
+              class="btn-edit-order"
+              title="Edit order"
+            >✎</button>
+            <button *ngIf="canDelete(order.status)" (click)="deleteOrder(order._id)" class="btn-delete-order">✕</button>
+          </div>
+        </div>
+
+        <!-- Shipping details (view mode) -->
+        <div class="order-card__details" *ngIf="isExpanded(order._id) && editingOrderId !== order._id">
+          <div class="details-grid">
+            <div class="detail-item"><span class="detail-label">Phone</span><span class="detail-value">{{ order.phone }}</span></div>
+            <div class="detail-item"><span class="detail-label">Street</span><span class="detail-value">{{ order.shippingAddress?.street }}</span></div>
+            <div class="detail-item"><span class="detail-label">City</span><span class="detail-value">{{ order.shippingAddress?.city }}</span></div>
+            <div class="detail-item"><span class="detail-label">Governorate</span><span class="detail-value">{{ order.shippingAddress?.governorate }}</span></div>
+          </div>
+        </div>
+
+        <!-- Edit Form -->
+        <div class="order-card__edit" *ngIf="editingOrderId === order._id">
+          <form [formGroup]="editForm" (ngSubmit)="saveEdit(order._id)">
+            <p class="edit-section-title">Shipping Info</p>
+            <div class="edit-grid">
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="text" formControlName="phone" placeholder="01012345678"
+                  [class.input--error]="editForm.get('phone')?.touched && editForm.get('phone')?.invalid" />
+                <span class="field-error" *ngIf="editForm.get('phone')?.touched && editForm.get('phone')?.invalid">
+                  Valid Egyptian number required
+                </span>
+              </div>
+              <div class="form-group"><label>Street</label><input type="text" formControlName="street" placeholder="123 Main St" /></div>
+              <div class="form-group"><label>City</label><input type="text" formControlName="city" placeholder="Cairo" /></div>
+              <div class="form-group"><label>Governorate</label><input type="text" formControlName="governorate" placeholder="Cairo" /></div>
+            </div>
+            <p class="edit-section-title">Products</p>
+            <div formArrayName="products">
+              <div *ngFor="let item of editProducts.controls; let i = index" [formGroupName]="i" class="edit-product-row">
+                <img [src]="staticUrl + item.get('image')?.value" [alt]="item.get('title')?.value" class="edit-product-img" />
+                <span class="edit-product-title">{{ item.get('title')?.value }}</span>
+                <span class="edit-product-price">{{ item.get('priceAtOrdering')?.value | egp }}</span>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" (click)="decreaseQty(i)">−</button>
+                  <input type="number" formControlName="quantity" class="qty-input" min="1" />
+                  <button type="button" class="qty-btn" (click)="increaseQty(i)">+</button>
+                </div>
+                <button type="button" class="btn-remove-product" (click)="removeProduct(i)">✕</button>
+              </div>
+            </div>
+            <div class="product-search">
+              <div class="product-search__input-wrap">
+                <input type="text" [(ngModel)]="searchQuery" [ngModelOptions]="{standalone: true}"
+                  (input)="onSearch()" placeholder="Search to add a product..." class="product-search__input" />
+                <span class="product-search__icon" *ngIf="isSearching">⟳</span>
+              </div>
+              <div class="product-search__results" *ngIf="searchResults.length > 0">
+                <div *ngFor="let p of searchResults" (click)="addProductFromSearch(p)" class="search-result-item">
+                  <img [src]="staticUrl + p.image" [alt]="p.title" />
+                  <span>{{ p.title }}</span>
+                  <span class="search-result-price">{{ p.price | egp }}</span>
+                </div>
+              </div>
+            </div>
+            <p class="error" *ngIf="editErrorMsg">{{ editErrorMsg }}</p>
+            <div class="edit-actions">
+              <button type="button" class="btn-edit-cancel" (click)="cancelEdit()">Cancel</button>
+              <button type="submit" class="btn btn--gold btn--sm" [disabled]="isUpdating || editForm.invalid">
+                {{ isUpdating ? 'Saving...' : 'Save Changes' }}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Products (view mode) -->
+        <div class="order-card__items" *ngIf="editingOrderId !== order._id">
+          <div class="order-item" *ngFor="let item of order.products">
+            <img [src]="staticUrl + item.product.image" [alt]="item.product.title" />
+            <span>{{ item.product.title }}</span>
+            <span>x{{ item.quantity }}</span>
+            <span>{{ item.priceAtOrdering | egp }}</span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="order-card__footer">
+          <span class="order-card__total">Total: {{ order.totalPrice | egp }}</span>
+          <button *ngIf="order.status === 'pending'" (click)="cancelOrder(order._id)" class="btn-cancel">
+            Cancel
+          </button>
+        </div>
+
+      </div>
+      <p class="empty" *ngIf="orders.length === 0">No orders yet.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="page">
+  <div class="page__header">
+    <h1>FAQs</h1>
+    <a routerLink="/dashboard/faqs/add" class="btn btn--primary">+ Add FAQ</a>
+  </div>
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+  <div class="faqs" *ngIf="!isLoading">
+    <div class="faq-card" *ngFor="let faq of faqs">
+      <div class="faq-card__body">
+        <div class="faq-card__meta">
+          <span class="badge" [class.badge--published]="faq.isPublished" [class.badge--pending]="!faq.isPublished">
+            {{ faq.isPublished ? 'Published' : 'Pending' }}
+          </span>
+          <span class="faq-card__by" *ngIf="faq.askedBy">Asked by: {{ faq.askedBy.name }}</span>
+        </div>
+        <p class="faq-card__q">{{ faq.question }}</p>
+        <p class="faq-card__a" *ngIf="faq.answer && answeringId !== faq._id">{{ faq.answer }}</p>
+
+        <!-- Answer form -->
+        <div class="faq-answer-form" *ngIf="answeringId === faq._id">
+          <textarea [(ngModel)]="answerText" rows="3" placeholder="Write your answer..."></textarea>
+          <div class="faq-answer-form__btns">
+            <button (click)="submitAnswer(faq._id)" class="btn btn--primary">Publish Answer</button>
+            <button (click)="answeringId = null" class="btn btn--cancel">Cancel</button>
+          </div>
+        </div>
+      </div>
+      <div class="faq-card__actions">
+        <button (click)="startAnswer(faq)" class="btn btn--edit">{{ faq.answer ? 'Edit Answer' : 'Answer' }}</button>
+        <button (click)="deleteFAQ(faq._id)" class="btn btn--delete">Delete</button>
+      </div>
+    </div>
+    <p class="empty" *ngIf="faqs.length === 0">No FAQs yet.</p>
+  </div>
+</div>

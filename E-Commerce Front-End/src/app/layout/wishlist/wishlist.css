@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+.wish-page { padding: 4rem 2rem; min-height: 80vh; }
+.wish-page__container { max-width: 1280px; margin: 0 auto; }
+.wish-page__title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--text); margin-bottom: 0.5rem; }
+.wish-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; color: var(--text-3); font-size: 0.85rem; border-bottom: 1px solid var(--border-2); padding-bottom: 1rem; }
+.btn-clear { background: none; border: none; color: var(--text-3); cursor: pointer; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; font-family: 'DM Sans', sans-serif; }
+.btn-clear:hover { color: #ef4444; }
+
+.wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+
+.wish-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-2);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--card-shad);
+}
+
+.wish-card:hover { border-color: var(--border); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+.wish-card__img-wrap { display: block; aspect-ratio: 4/3; overflow: hidden; background: var(--bg-3); }
+.wish-card__img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.wish-card:hover .wish-card__img-wrap img { transform: scale(1.04); }
+
+.wish-card__info { padding: 0.9rem 1rem 0.5rem; }
+.wish-card__cat { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.25rem; }
+.wish-card__title { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--text); text-decoration: none; margin-bottom: 0.25rem; line-height: 1.3; }
+.wish-card__price { font-size: 0.85rem; color: var(--text-2); font-weight: 500; }
+
+.wish-card__actions { display: flex; gap: 0.5rem; padding: 0.5rem 0.8rem 0.8rem; }
+
+.btn-cart {
+  flex: 1;
+  padding: 0.55rem;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.btn-cart:hover { opacity: 0.85; }
+
+.btn-remove {
+  width: 36px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.8rem;
+}
+.btn-remove:hover { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.3); color: #ef4444; }
+
+.wish-empty { text-align: center; padding: 5rem 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.wish-empty p { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text-3); }
+
+.btn { display: inline-block; padding: 0.7rem 1.8rem; border-radius: 4px; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.3s; font-family: 'DM Sans', sans-serif; cursor: pointer; border: none; }
+.btn--gold { background: var(--gold); color: #fff; font-weight: 500; }
+.btn--gold:hover { background: var(--gold-lt); }
+.loading { text-align: center; padding: 3rem; color: var(--text-3); }
+
+.btn-cart--added {
+  background: #059669 !important;
+  color: #fff !important;
+}

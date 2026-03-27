@@ -1,0 +1,24 @@
+<div class="page">
+  <div class="page__header"><h1>Overviews</h1></div>
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+  <div class="cards" *ngIf="!isLoading">
+    <div class="card" *ngFor="let ov of overviews">
+      <div class="card__body">
+        <p class="card__msg">{{ ov.message }}</p>
+        <div class="card__meta">
+          <span class="stars" *ngIf="ov.rating">⭐ {{ ov.rating }}/5</span>
+          <span class="badge" [class.badge--approved]="ov.isApproved" [class.badge--pending]="!ov.isApproved">
+            {{ ov.isApproved ? 'Approved' : 'Pending' }}
+          </span>
+        </div>
+      </div>
+      <div class="card__actions">
+        <button (click)="approve(ov._id, !ov.isApproved)" class="btn" [class.btn--approve]="!ov.isApproved" [class.btn--reject]="ov.isApproved">
+          {{ ov.isApproved ? 'Reject' : 'Approve' }}
+        </button>
+        <button (click)="deleteOverview(ov._id)" class="btn btn--delete">Delete</button>
+      </div>
+    </div>
+    <p class="empty" *ngIf="overviews.length === 0">No overviews found.</p>
+  </div>
+</div>

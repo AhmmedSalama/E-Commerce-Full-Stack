@@ -1,0 +1,140 @@
+.dash-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.dash-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 150;
+}
+.dash-overlay.active {
+  display: block;
+}
+
+.dash-sidebar {
+  width: 220px;
+  background: #1e1e2d;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s;
+}
+.dash-sidebar__logo {
+  padding: 1.2rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dash-sidebar__logo span {
+  color: #c9a84c;
+}
+.dash-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  overflow-y: auto;
+}
+.dash-nav-link {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+.dash-nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+.dash-nav-link.active {
+  background: rgba(79, 70, 229, 0.2);
+  color: #818cf8;
+  border-right: 2px solid #818cf8;
+}
+
+.dash-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  min-width: 0;
+}
+.dash-main {
+  flex: 1;
+}
+
+/* ─── Responsive Tables ──────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table {
+  min-width: 600px;
+}
+
+/* ─── Mobile ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .dash-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 200;
+    transform: translateX(-100%);
+  }
+  .dash-sidebar.open {
+    transform: translateX(0);
+  }
+  .dash-content {
+    width: 100%;
+  }
+  .page {
+    padding: 1rem !important;
+  }
+  .page__header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .page__header h1 {
+    font-size: 1.2rem;
+  }
+  .page__header-actions {
+    flex-wrap: wrap;
+  }
+  .form-card {
+    padding: 1rem !important;
+  }
+  .form-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .array-item--address {
+    grid-template-columns: 1fr !important;
+  }
+  .sub-list {
+    flex-direction: column;
+  }
+  .orders-list .table {
+    min-width: 700px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-sidebar {
+    width: 200px;
+  }
+  .dash-nav-link {
+    padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+  }
+}

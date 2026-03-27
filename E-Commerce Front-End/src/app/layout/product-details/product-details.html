@@ -1,0 +1,85 @@
+<div class="details-page">
+  <div class="loading" *ngIf="isLoading">Loading...</div>
+
+  <div class="details-container" *ngIf="!isLoading && product">
+    <div class="details-gallery">
+      <div class="details-gallery__main">
+        <img [src]="staticUrl + allImages[currentImgIndex]" [alt]="product.title" />
+        <button class="gallery-btn gallery-btn--prev" (click)="prevImg()" *ngIf="allImages.length > 1">‹</button>
+        <button class="gallery-btn gallery-btn--next" (click)="nextImg()" *ngIf="allImages.length > 1">›</button>
+      </div>
+      <div class="details-gallery__thumbs" *ngIf="allImages.length > 1">
+        <img *ngFor="let img of allImages; let i = index"
+             [src]="staticUrl + img" [class.active]="i === currentImgIndex"
+             (click)="currentImgIndex = i" />
+      </div>
+    </div>
+
+    <div class="details-info">
+      <p class="details-cat">{{ product.category.name }}</p>
+      <h1 class="details-title">{{ product.title }}</h1>
+      <p class="details-price">{{ product.price | currency }}</p>
+      <p class="details-desc" *ngIf="product.description">{{ product.description }}</p>
+      <div class="details-stock" [class.out]="product.stock === 0">
+        {{ product.stock === 1 ? '⚠ Last one!' : product.stock > 1 ? product.stock + ' in stock' : 'Out of stock' }}
+      </div>
+      <div class="details-qty" *ngIf="product.stock > 0">
+        <button (click)="changeQty(-1)">−</button>
+        <span>{{ quantity }}</span>
+        <button (click)="changeQty(1)">+</button>
+      </div>
+      <div class="details-actions">
+        <!-- ✅ Cart button toggles -->
+        <button (click)="toggleCart()" class="btn btn--primary" [class.btn--incart]="inCart" [disabled]="product.stock === 0">
+          {{ inCart ? '✓ In Cart' : 'Add to Cart' }}
+        </button>
+        <button (click)="toggleWishlist()" class="btn btn--ghost" [class.btn--inwishlist]="inWishlist">
+          {{ inWishlist ? '✕ Remove' : '♡ Wishlist' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews for THIS product only -->
+  <div class="reviews-section" *ngIf="!isLoading && product">
+    <div class="reviews-section__container">
+      <div class="reviews-list">
+        <h2 class="reviews-title">Customer Reviews</h2>
+        <div class="review-cards" *ngIf="overviews.length > 0">
+          <div class="review-card" *ngFor="let ov of overviews">
+            <div class="review-card__author">
+              <div class="review-card__avatar">{{ ov.user?.name?.charAt(0) || 'U' }}</div>
+              <span>{{ ov.user?.name || 'Customer' }}</span>
+            </div>
+            <p class="review-card__msg">"{{ ov.message }}"</p>
+            <div class="review-card__stars">
+              <span *ngFor="let s of getStars()" [class.active]="s <= (ov.rating || 5)">★</span>
+            </div>
+          </div>
+        </div>
+        <p class="no-reviews" *ngIf="overviews.length === 0">No reviews yet. Be the first!</p>
+      </div>
+
+      <div class="review-form-wrap">
+        <h2 class="reviews-title">Write a Review</h2>
+        <div class="review-success" *ngIf="reviewSubmitted">✓ Submitted! Awaiting approval.</div>
+        <form [formGroup]="reviewForm" (ngSubmit)="submitReview()" *ngIf="!reviewSubmitted">
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="star-select">
+              <button *ngFor="let s of getStars()" type="button"
+                class="star-btn" [class.active]="s <= reviewForm.get('rating')?.value"
+                (click)="reviewForm.patchValue({rating: s})">★</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Your Review</label>
+            <textarea formControlName="message" rows="3" placeholder="Share your experience..."></textarea>
+          </div>
+          <p class="error" *ngIf="reviewError">{{ reviewError }}</p>
+          <button type="submit" class="btn btn--primary" [disabled]="reviewForm.invalid">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

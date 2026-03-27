@@ -1,0 +1,86 @@
+<div class="page">
+  <div class="page__header">
+    <h1>{{ isEdit ? 'Edit Product' : 'Add Product' }}</h1>
+    <a routerLink="/dashboard/products" class="btn btn--back">← Back</a>
+  </div>
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" formControlName="title" placeholder="Product title" />
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" formControlName="price" placeholder="0.00" />
+        </div>
+        <div class="form-group">
+          <label>Stock</label>
+          <input type="number" formControlName="stock" placeholder="0" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select formControlName="category">
+            <option value="">Select category</option>
+            <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sub Category</label>
+          <select formControlName="subCategory">
+            <option value="">Select sub category</option>
+            <option *ngFor="let sub of subCategories" [value]="sub._id">{{ sub.name }}</option>
+          </select>
+        </div>
+
+        <!-- Images -->
+        <div class="form-group">
+          <label
+            >Images <span class="label-hint">({{ selectedFiles.length }}/5 new)</span></label
+          >
+
+          <!-- Current images (edit mode) -->
+          <div
+            class="img-grid"
+            *ngIf="isEdit && currentImages.length > 0 && selectedFiles.length === 0"
+          >
+            <div class="img-thumb" *ngFor="let img of currentImages">
+              <img [src]="staticUrl + img" />
+            </div>
+          </div>
+
+          <!-- New selected images -->
+          <div class="img-grid" *ngIf="previewUrls.length > 0">
+            <div class="img-thumb" *ngFor="let url of previewUrls; let i = index">
+              <img [src]="url" />
+              <button type="button" class="img-thumb__remove" (click)="removeNewImage(i)">✕</button>
+            </div>
+          </div>
+
+          <!-- Add image button -->
+          <button
+            type="button"
+            class="btn-add-img"
+            (click)="addImageSlot()"
+            *ngIf="selectedFiles.length < 5"
+          >
+            + Add Image
+          </button>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label>Description</label>
+          <textarea
+            formControlName="description"
+            rows="4"
+            placeholder="Product description"
+          ></textarea>
+        </div>
+      </div>
+      <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+      <button type="submit" class="btn btn--primary" [disabled]="isLoading">
+        {{ isLoading ? 'Saving...' : isEdit ? 'Update Product' : 'Add Product' }}
+      </button>
+    </form>
+  </div>
+</div>

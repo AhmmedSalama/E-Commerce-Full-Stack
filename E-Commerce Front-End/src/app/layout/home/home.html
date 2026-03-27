@@ -1,0 +1,218 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__bg">
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+  </div>
+  <div class="hero__content" *ngIf="hero">
+    <p class="hero__eyebrow">{{ hero.eyebrow }}</p>
+    <h1 class="hero__title">
+      <span class="hero__title-line">{{ hero.title1 }}</span>
+      <span class="hero__title-line hero__title-line--gold">{{ hero.title2 }}</span>
+      <span class="hero__title-line">{{ hero.title3 }}</span>
+    </h1>
+    <p class="hero__sub">{{ hero.subtitle }}</p>
+    <div class="hero__cta">
+      <a routerLink="/products" class="btn btn--gold">{{ hero.btn1Text }}</a>
+      <a routerLink="/products" class="btn btn--ghost">{{ hero.btn2Text }}</a>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" *ngIf="categories.length > 0">
+  <div class="marquee__track">
+    <span *ngFor="let cat of categories">◈ {{ cat.name }}</span>
+    <span *ngFor="let cat of categories">◈ {{ cat.name }}</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" *ngIf="categories.length > 0">
+  <div class="section__container">
+    <div class="section__header">
+      <p class="section__eyebrow">Browse</p>
+      <h2 class="section__title">Shop by Category</h2>
+    </div>
+    <div class="categories-grid">
+      <a
+        *ngFor="let cat of categories"
+        [routerLink]="['/products']"
+        [queryParams]="{ category: cat._id }"
+        class="cat-card"
+      >
+        <div class="cat-card__icon">{{ cat.name.charAt(0) }}</div>
+        <span class="cat-card__name">{{ cat.name }}</span>
+        <div class="cat-card__arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section section--alt" *ngIf="products.length > 0">
+  <div class="section__container">
+    <div class="section__header">
+      <p class="section__eyebrow">New Arrivals</p>
+      <h2 class="section__title">Featured Products</h2>
+    </div>
+    <div class="products-grid">
+      <app-product-card *ngFor="let product of products" [product]="product"></app-product-card>
+    </div>
+    <div class="section__action">
+      <a routerLink="/products" class="btn btn--gold">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats__container">
+    <div class="stat">
+      <span class="stat__num">2K+</span><span class="stat__label">Happy Clients</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num">500+</span><span class="stat__label">Products</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num">50+</span><span class="stat__label">Brands</span>
+    </div>
+    <div class="stat__divider"></div>
+    <div class="stat">
+      <span class="stat__num">99%</span><span class="stat__label">Satisfaction</span>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews" *ngIf="overviews.length > 0">
+  <div class="section__container">
+    <div class="section__header">
+      <p class="section__eyebrow">Testimonials</p>
+      <h2 class="section__title">What Our Clients Say</h2>
+    </div>
+    <div class="reviews-grid">
+      <div *ngFor="let ov of overviews" class="review-card">
+        <div class="review-card__author">
+          <div class="review-card__avatar">{{ ov.user?.name?.charAt(0) || 'U' }}</div>
+          <span>{{ ov.user?.name || 'Customer' }}</span>
+        </div>
+        <p class="review-card__msg">"{{ ov.message }}"</p>
+        <div class="review-card__stars">
+          <span *ngFor="let s of [1, 2, 3, 4, 5]" [class.active]="s <= (ov.rating || 5)">★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--alt" id="faq">
+  <div class="section__container section__container--narrow">
+    <div class="section__header">
+      <p class="section__eyebrow">Support</p>
+      <h2 class="section__title">Frequently Asked Questions</h2>
+    </div>
+    <div class="ask-form" *ngIf="authService.isLoggedIn()">
+      <h3 class="ask-form__title">Have a Question?</h3>
+      <div class="ask-success" *ngIf="questionSent">✓ Submitted!</div>
+      <div class="ask-form__inner" *ngIf="!questionSent">
+        <input type="text" [(ngModel)]="questionText" placeholder="Ask us anything..." />
+        <button (click)="submitQuestion()" [disabled]="!questionText.trim()">Send</button>
+      </div>
+    </div>
+    <p class="ask-login" *ngIf="!authService.isLoggedIn()">
+      <a routerLink="/login">Login</a> to ask a question
+    </p>
+    <div class="faqs" *ngIf="faqs.length > 0">
+      <div *ngFor="let faq of faqs" class="faq" [class.faq--open]="openFaqId === faq._id">
+        <button class="faq__q" (click)="toggleFaq(faq._id)">
+          <span>{{ faq.question }}</span>
+          <span class="faq__icon">{{ openFaqId === faq._id ? '−' : '+' }}</span>
+        </button>
+        <div class="faq__a">
+          <p>{{ faq.answer }}</p>
+        </div>
+      </div>
+    </div>
+    <p class="no-faqs" *ngIf="faqs.length === 0">No answered questions yet.</p>
+  </div>
+</section>
+
+<!-- CONTACT - at bottom of home -->
+<section class="home-contact" *ngIf="hasContact()">
+  <div class="home-contact__container">
+    <div class="section__header">
+      <p class="section__eyebrow">Reach Us</p>
+      <h2 class="section__title">Get In Touch</h2>
+    </div>
+    <div class="home-contact__grid">
+      <a
+        class="home-contact__item"
+        *ngIf="siteSettings?.phone"
+        [href]="'tel:' + siteSettings?.phone"
+      >
+        <span class="home-contact__icon">📞</span>
+        <div>
+          <p class="home-contact__label">Phone</p>
+          <p class="home-contact__val">{{ siteSettings?.phone }}</p>
+        </div>
+      </a>
+      <a
+        class="home-contact__item"
+        *ngIf="siteSettings?.whatsapp"
+        [href]="'https://wa.me/' + siteSettings?.whatsapp"
+        target="_blank"
+      >
+        <span class="home-contact__icon">💬</span>
+        <div>
+          <p class="home-contact__label">WhatsApp</p>
+          <p class="home-contact__val">{{ siteSettings?.whatsapp }}</p>
+        </div>
+      </a>
+      <a
+        class="home-contact__item"
+        *ngIf="siteSettings?.email"
+        [href]="'mailto:' + siteSettings?.email"
+      >
+        <span class="home-contact__icon">✉️</span>
+        <div>
+          <p class="home-contact__label">Email</p>
+          <p class="home-contact__val">{{ siteSettings?.email }}</p>
+        </div>
+      </a>
+      <div class="home-contact__item" *ngIf="siteSettings?.address">
+        <span class="home-contact__icon">📍</span>
+        <div>
+          <p class="home-contact__label">Address</p>
+          <p class="home-contact__val">{{ siteSettings?.address }}</p>
+        </div>
+      </div>
+      <a
+        class="home-contact__item"
+        *ngFor="let link of siteSettings?.customLinks"
+        [href]="link.url"
+        target="_blank"
+      >
+        <span class="home-contact__icon">{{ link.icon }}</span>
+        <div>
+          <p class="home-contact__label">{{ link.label }}</p>
+          <p class="home-contact__val">{{ link.url }}</p>
+        </div>
+      </a>
+    </div>
+    <div class="home-contact__social">
+      <a *ngIf="siteSettings?.facebook" [href]="siteSettings?.facebook" target="_blank">f</a>
+      <a *ngIf="siteSettings?.instagram" [href]="siteSettings?.instagram" target="_blank">📷</a>
+      <a *ngIf="siteSettings?.twitter" [href]="siteSettings?.twitter" target="_blank">𝕏</a>
+      <a *ngIf="siteSettings?.linkedin" [href]="siteSettings?.linkedin" target="_blank">in</a>
+      <a *ngIf="siteSettings?.tiktok" [href]="siteSettings?.tiktok" target="_blank">♪</a>
+    </div>
+  </div>
+</section>

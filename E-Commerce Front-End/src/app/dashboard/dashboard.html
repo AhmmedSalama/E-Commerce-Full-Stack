@@ -1,0 +1,23 @@
+<div class="dash-layout">
+  <div class="dash-overlay" [class.active]="sidebarOpen()" (click)="closeSidebar()"></div>
+  <aside class="dash-sidebar" [class.open]="sidebarOpen()">
+    <div class="dash-sidebar__logo"><span>◈</span> Admin</div>
+    <nav class="dash-sidebar__nav">
+      <a routerLink="hero-settings"  routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">🏠 Home Settings</a>
+      <a routerLink="site-settings"  routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">🌐 Site Settings</a>
+      <a routerLink="products"       routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">📦 Products</a>
+      <a routerLink="categories"     routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">🗂 Categories</a>
+      <a routerLink="sub-categories" routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">📁 Sub Categories</a>
+      <a routerLink="orders"         routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">🛒 Orders</a>
+      <a routerLink="users"          routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">👥 Users</a>
+      <a routerLink="faqs"           routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">❓ FAQs</a>
+      <a routerLink="overviews"      routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">⭐ Overviews</a>
+      <a routerLink="report"         routerLinkActive="active" class="dash-nav-link" (click)="closeSidebar()">📊 Report</a>
+    </nav>
+  </aside>
+  <div class="dash-content">
+    <app-dash-header (toggleSidebar)="toggleSidebar()"></app-dash-header>
+    <main class="dash-main"><router-outlet></router-outlet></main>
+    <app-dash-footer></app-dash-footer>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<a [routerLink]="['/products', product.slug]" class="pcard">
+  <div class="pcard__img-wrap">
+    <img [src]="staticUrl + product.image" [alt]="product.title" loading="lazy" />
+    <div class="pcard__badge pcard__badge--low" *ngIf="product.stock === 1">Last one!</div>
+    <div class="pcard__badge pcard__badge--out" *ngIf="product.stock === 0">Out of stock</div>
+    <div class="pcard__overlay">
+      <button
+        class="pcard__overlay-btn"
+        [class.wish-active]="inWishlist"
+        (click)="toggleWishlist($event)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          [attr.fill]="inWishlist ? 'currentColor' : 'none'"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+          />
+        </svg>
+      </button>
+      <a
+        [routerLink]="['/products', product.slug]"
+        class="pcard__overlay-btn"
+        (click)="$event.stopPropagation()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </a>
+      <button class="pcard__overlay-btn" [class.cart-active]="inCart" (click)="toggleCart($event)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="pcard__info">
+    <p class="pcard__cat">{{ product.category.name }}</p>
+    <h3 class="pcard__title">{{ product.title }}</h3>
+    <p class="pcard__price">{{ product.price | egp }}</p>
+  </div>
+  <div class="pcard__actions">
+    <button
+      class="pcard__btn pcard__btn--wish"
+      [class.active]="inWishlist"
+      (click)="toggleWishlist($event)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        [attr.fill]="inWishlist ? 'currentColor' : 'none'"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <path
+          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+        />
+      </svg>
+      {{ inWishlist ? '✕ Remove' : 'Wishlist' }}
+    </button>
+    <button
+      class="pcard__btn pcard__btn--cart"
+      [class.active]="inCart"
+      (click)="toggleCart($event)"
+      [disabled]="product.stock === 0"
+    >
+      {{ inCart ? '✓ In Cart' : 'Add to Cart' }}
+    </button>
+  </div>
+</a>
